@@ -16,3 +16,12 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Ansible - real inventory, secrets and outputs stay local
+inventory.ini
+inventar*
+kartice*
+*.csv
+vault.yml
+bgp_*.txt
+*.retry

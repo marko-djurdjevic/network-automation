@@ -1,0 +1,39 @@
+- name: Spisak down BGP peer-ova na Huawei ruterima
+  hosts: huawei
+  gather_facts: false
+
+  vars:
+    ip_re: '^\s*\d+\.\d+\.\d+\.\d+\s'
+
+  tasks:
+    - name: Pokreni display bgp peer
+      ansible.netcommon.cli_command:
+        command: display bgp peer
+      register: bgp
+
+    - name: Izdvoji down peer-ove
+      ansible.builtin.set_fact:
+        problem: "{{ bgp.stdout_lines | select('match', ip_re) | reject('search', 'Established|Idle\\(Admin\\)|No neg') | map('trim') | list }}"
+
+    - name: Down peer-ovi
+      ansible.builtin.debug:
+        msg: "{{ problem }}"
+      when: problem | length > 0
+
+    - name: Upisi izvestaj u fajl
+      ansible.builtin.copy:
+        dest: "./bgp_down.txt"
+        content: |
+          BGP down peer-ovi - {{ now(fmt='%Y-%m-%d %H:%M') }}
+
+          {% for h in ansible_play_hosts | sort %}
+          {% if hostvars[h].problem | length > 0 %}
+          === {{ h }} ({{ hostvars[h].problem | length }}) ===
+          {% for line in hostvars[h].problem %}
+          {{ line }}
+          {% endfor %}
+
+          {% endif %}
+          {% endfor %}
+      delegate_to: localhost
+      run_once: true
