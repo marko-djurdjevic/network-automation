@@ -1,0 +1,18 @@
+# Data produced by the scripts - may contain device names and shared secrets
+backup/
+report_*.txt
+*.json
+names*.txt
+test.txt
+yes.txt
+
+# Environment / secrets
+.env
+*.vault
+vault_pass*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
