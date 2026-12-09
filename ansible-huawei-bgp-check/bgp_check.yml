@@ -1,7 +1,7 @@
 - name: Lists of down BGP peer-ova on Huawei routers
   hosts: huawei
   gather_facts: false
-
+  strategy: linear
   vars:
     ip_re: '^\s*\d+\.\d+\.\d+\.\d+\s'
 
@@ -23,6 +23,7 @@
     - name: Add report into file
       ansible.builtin.copy:
         dest: "./bgp_down.txt"
+        mode: "0644"
         content: |
           BGP down peers - {{ now(fmt='%Y-%m-%d %H:%M') }}
 
