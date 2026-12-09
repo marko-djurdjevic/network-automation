@@ -1,0 +1,46 @@
+# Runs linters on every push and pull request.
+# Each job checks one project type, so a failure shows which one broke.
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  shellcheck:
+    name: Bash (shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # --severity=warning skips style hints (e.g. SC2012 "use find instead
+      # of ls"): the report script needs "ls -t" to sort logs by date.
+      - name: Run shellcheck on all .sh files
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -print0 \
+            | xargs -0 --no-run-if-empty shellcheck --severity=warning
+
+  ansible-lint:
+    name: Ansible (ansible-lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ansible-lint
+      - name: Lint the Ansible project
+        working-directory: ansible-huawei-bgp-check
+        run: ansible-lint
+
+  ruff:
+    name: Python (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - name: Lint the Python project
+        run: ruff check ise-ndg-bulk-update
