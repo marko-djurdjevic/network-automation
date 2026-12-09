@@ -38,7 +38,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 ISE_URL = os.environ.get("ISE_URL", "https://ise-pan.example.com")
 ISE_USER = os.environ.get("ISE_USER", "api_user")
 ISE_PASS = os.environ.get("ISE_PASS")
-VERIFY_TLS = os.environ.get("ISE_CA_BUNDLE", False)  # path to CA bundle, or False
+VERIFY_TLS = os.environ.get("ISE_CA_BUNDLE") or False  # path to CA bundle, or False
 
 PAGE_SIZE = 100
 SLEEP_BETWEEN_PUT = 0.2      # be gentle with the PAN
@@ -107,7 +107,7 @@ def err_text(resp):
     try:
         msgs = resp.json()["ERSResponse"]["messages"]
         txt = " | ".join(m.get("title", "") for m in msgs)
-    except Exception:
+    except (ValueError, KeyError, TypeError, AttributeError):
         txt = resp.text
     return " ".join(txt.split())[:300]
 
@@ -220,8 +220,7 @@ def run(args):
 
         missing = wanted - seen
         rf.write("-" * 110 + "\nSUMMARY\n")
-        for k, v in sorted(stats.items()):
-            rf.write(f"  {k:<22} {v}\n")
+        rf.writelines(f"  {k:<22} {v}\n" for k, v in sorted(stats.items()))
         if missing:
             rf.write(f"\nNot found in ISE: {', '.join(sorted(missing))}\n")
 

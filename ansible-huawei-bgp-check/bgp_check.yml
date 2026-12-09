@@ -20,7 +20,7 @@
         msg: "{{ problem }}"
       when: problem | length > 0
 
-    - name: Add report into file
+    - name: Add report into file  # noqa: run-once[task]
       ansible.builtin.copy:
         dest: "./bgp_down.txt"
         mode: "0644"
