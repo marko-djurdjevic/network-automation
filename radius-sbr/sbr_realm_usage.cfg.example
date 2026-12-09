@@ -1,0 +1,21 @@
+# =====================================================================
+# sbr_realm_usage.cfg.example
+# Example configuration for sbr_realm_usage.sh
+#
+# How to use:
+#   cp sbr_realm_usage.cfg.example sbr_realm_usage.cfg
+#   (then edit the values for the specific server)
+#
+# The real cfg file is NOT tracked by git (see .gitignore); only this
+# example is in the repo.
+# The script loads this file with "source", so write only VARIABLE=value lines.
+# =====================================================================
+
+# Directory with the SBR daily logs (files named YYYYMMDD.log)
+LOGDIR=/opt/JNPRsbr/radius
+
+# Where the report is written
+OUTDIR=/root
+
+# How many of the latest daily logs to process when no argument is given
+DEFAULT_DAYS=30

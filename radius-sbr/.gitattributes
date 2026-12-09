@@ -1,0 +1,8 @@
+# Always use LF line endings for scripts and config files
+# (CRLF from Windows breaks bash with "bad interpreter")
+*.sh           text eol=lf
+*.cfg          text eol=lf
+*.cfg.example  text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+*.md           text eol=lf
