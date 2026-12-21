@@ -1,5 +1,8 @@
 # Network Automation
 
+
+[![lint](https://github.com/marko-djurdjevic/network-automation/actions/workflows/lint.yml/badge.svg)](https://github.com/marko-djurdjevic/network-automation/actions/workflows/lint.yml)
+
 Scripts and playbooks I use to automate a large multivendor service-provider
 network (Cisco, Juniper, Nokia, Huawei).
 
@@ -10,3 +13,4 @@ network (Cisco, Juniper, Nokia, Huawei).
 | [radius-sbr](radius-sbr/) | Report accept/reject counts and distinct users per realm from Juniper Steel-Belted RADIUS (SBR) daily logs | Bash, awk |
 All examples use placeholder hostnames and addresses. No production data,
 credentials or device inventories are stored in this repository.
+
